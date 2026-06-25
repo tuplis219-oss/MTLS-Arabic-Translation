@@ -1,0 +1,366 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "language": "arabic",
+    "description": "Arabic Grammar RAG for JP→AR translation",
+    "total_patterns": 45
+  },
+  "pattern_categories": {
+    "sentence_structure_ai_isms": {
+      "description": "AI-generated sentence structure patterns to avoid",
+      "patterns": [
+        {
+          "id": "formal_overuse",
+          "pattern": "من الضروري أن|من المهم أن|من الواجب أن",
+          "fix": "استخدم فعل مباشر: 'يجب' أو 'ينبغي'",
+          "severity": "MAJOR"
+        },
+        {
+          "id": "redundant_start",
+          "pattern": "في الواقع|بالفعل|حقًا",
+          "fix": "احذف وابدأ مباشرة",
+          "severity": "MAJOR"
+        },
+        {
+          "id": "passive_overuse",
+          "pattern": "تم|يتم|قد تم",
+          "fix": "استخدم الفعل المبني للمعلوم",
+          "severity": "MAJOR"
+        },
+        {
+          "id": "nominalization",
+          "pattern": "قيام|ביצוע|إجراء|تحقيق",
+          "fix": "استخدم الفعل مباشرة",
+          "severity": "MINOR"
+        },
+        {
+          "id": "wordy_connectors",
+          "pattern": "من ناحية أخرى|بالإضافة إلى ذلك|علاوة على ذلك",
+          "fix": "استخدم أدوات ربط أقصر: 'لكن'، 'أيضًا'، 'و'",
+          "severity": "MINOR"
+        }
+      ]
+    },
+    "dialogue_ai_isms": {
+      "description": "AI-generated dialogue patterns to avoid",
+      "patterns": [
+        {
+          "id": "hedging",
+          "pattern": "ربما|قد|من المحتمل أن",
+          "fix": "استخدم فعل مباشر أو احذف",
+          "severity": "MAJOR"
+        },
+        {
+          "id": "formal_vocabulary",
+          "pattern": "أشتري|أستفسر|أقوم|أجري",
+          "fix": "استخدم 'آخذ'، 'أسأل'، 'أسوي'",
+          "severity": "MAJOR"
+        },
+        {
+          "id": "missing_contractions",
+          "pattern": "أنا لا|هو لا|هي لا",
+          "fix": "استخدم 'ما' أو 'مو': 'ما أفهم' بدل 'أنا لا أفهم'",
+          "severity": "MAJOR"
+        },
+        {
+          "id": "stiff_tags",
+          "pattern": "صرخ|أجاب|أفاد|أخبر",
+          "fix": "استخدم 'قال' في معظم الحالات",
+          "severity": "MINOR"
+        }
+      ]
+    },
+    "high_frequency_transcreations": {
+      "description": "Common JP→AR transcreation patterns",
+      "patterns": [
+        {
+          "id": "it_cant_be_helped",
+          "jp_pattern": "しょうがない",
+          "ar_options": ["ما في حل", "ما أقدر أسوي شيء", "خلاص"],
+          "context": "Resignation, acceptance"
+        },
+        {
+          "id": "ill_be_in_your_care",
+          "jp_pattern": "お世話になります",
+          "ar_options": ["أعتمد عليك", "شكرًا لاستضافتك", "أنا في رعايتك"],
+          "context": "First meeting, gratitude"
+        },
+        {
+          "id": "thats_a_little",
+          "jp_pattern": "それはちょっと...",
+          "ar_options": ["هذا كثير نوعًا ما", "لا أعتقد", "مو متأكد"],
+          "context": "Hesitation, refusal"
+        },
+        {
+          "id": "my_stomach_is_empty",
+          "jp_pattern": "お腹すいた",
+          "ar_options": ["أنا جوعان", "جوعان جدًا", "بطني فاضي"],
+          "context": "Hunger"
+        },
+        {
+          "id": "lets_do_our_best",
+          "jp_pattern": "頑張ろう",
+          "ar_options": ["يلا نحاول", "هيا نبذل قصارى جهدنا", "بنجح إن شاء الله"],
+          "context": "Encouragement"
+        }
+      ]
+    },
+    "particle_conversions": {
+      "description": "Japanese particle to Arabic preposition conversions",
+      "patterns": [
+        {
+          "id": "topic_particle",
+          "jp": "は",
+          "ar": "omit or emphasize",
+          "rule": "Usually omitted in Arabic, add if emphasis needed"
+        },
+        {
+          "id": "subject_particle",
+          "jp": "が",
+          "ar": "there is/exists",
+          "rule": "Convert to Arabic existential structure"
+        },
+        {
+          "id": "object_particle",
+          "jp": "を",
+          "ar": "الـ or indefinite",
+          "rule": "Use Arabic definite article or indefinite based on context"
+        },
+        {
+          "id": "direction_particle",
+          "jp": "に",
+          "ar": "إلى",
+          "rule": "Convert to appropriate Arabic preposition"
+        },
+        {
+          "id": "location_particle",
+          "jp": "で",
+          "ar": "في",
+          "rule": "Use في (fi) for location"
+        },
+        {
+          "id": "time_particle",
+          "jp": "に",
+          "ar": "في",
+          "rule": "Use في for time expressions"
+        }
+      ]
+    },
+    "honorific_conversions": {
+      "description": "Japanese honorific to Arabic conversions",
+      "patterns": [
+        {
+          "id": "san",
+          "jp": "さん",
+          "ar": "سيد/سيدة",
+          "usage": "Mr./Ms., formal"
+        },
+        {
+          "id": "sama",
+          "jp": "様",
+          "ar": "سيدي/سيدتي",
+          "usage": "Lord/Lady, very formal"
+        },
+        {
+          "id": "sensei",
+          "jp": "先生",
+          "ar": "أستاذ/أستاذة",
+          "usage": "Teacher, doctor"
+        },
+        {
+          "id": "senpai",
+          "jp": "先輩",
+          "ar": "أخي/أختي الأكبر",
+          "usage": "Senior"
+        },
+        {
+          "id": "kouhai",
+          "jp": "後輩",
+          "ar": "أخي/أختي الأصغر",
+          "usage": "Junior"
+        }
+      ]
+    },
+    "pronoun_conversions": {
+      "description": "Japanese pronoun to Arabic conversions",
+      "patterns": [
+        {
+          "id": "watashi",
+          "jp": "私",
+          "ar": "أنا",
+          "usage": "Formal, female"
+        },
+        {
+          "id": "boku",
+          "jp": "僕",
+          "ar": "أنا",
+          "usage": "Male, casual"
+        },
+        {
+          "id": "ore",
+          "jp": "俺",
+          "ar": "أنا",
+          "usage": "Male, very casual"
+        },
+        {
+          "id": "kare",
+          "jp": "彼",
+          "ar": "هو",
+          "usage": "He"
+        },
+        {
+          "id": "kanojo",
+          "jp": "彼女",
+          "ar": "هي",
+          "usage": "She"
+        },
+        {
+          "id": "anata",
+          "jp": "あなた",
+          "ar": "أنت",
+          "usage": "You (formal)"
+        },
+        {
+          "id": "omae",
+          "jp": "お前",
+          "ar": "أنت",
+          "usage": "You (casual/rude)"
+        },
+        {
+          "id": "kimi",
+          "jp": "君",
+          "ar": "أنت",
+          "usage": "You (affectionate)"
+        }
+      ]
+    },
+    "onomatopoeia_conversions": {
+      "description": "Japanese onomatopoeia to Arabic conversions",
+      "patterns": [
+        {
+          "id": "door_knock",
+          "jp": "ドア",
+          "ar": "طقق الباب",
+          "context": "Door knock"
+        },
+        {
+          "id": "click_sound",
+          "jp": "ガチャ",
+          "ar": "طق",
+          "context": "Click sound"
+        },
+        {
+          "id": "impact_sound",
+          "jp": "ドン",
+          "ar": "طاخ",
+          "context": "Impact sound"
+        },
+        {
+          "id": "thunder",
+          "jp": "ゴロゴロ",
+          "ar": "هدير",
+          "context": "Thunder/growl"
+        },
+        {
+          "id": "dog_bark",
+          "jp": "ワンワン",
+          "ar": "نباح",
+          "context": "Dog bark"
+        },
+        {
+          "id": "cat_meow",
+          "jp": "ニャー",
+          "ar": "مواء",
+          "context": "Cat meow"
+        },
+        {
+          "id": "surprise",
+          "jp": "えー",
+          "ar": "آه",
+          "context": "Surprise"
+        },
+        {
+          "id": "thinking",
+          "jp": "うーん",
+          "ar": "هممم",
+          "context": "Thinking"
+        },
+        {
+          "id": "sigh",
+          "jp": "はあ",
+          "ar": "آه",
+          "context": "Sigh"
+        },
+        {
+          "id": "scream",
+          "jp": "きゃあ",
+          "ar": "ييي",
+          "context": "Scream"
+        },
+        {
+          "id": "laugh",
+          "jp": "ふふ",
+          "ar": "ههه",
+          "context": "Laugh"
+        },
+        {
+          "id": "slam",
+          "jp": "バタン",
+          "ar": "طاخ",
+          "context": "Slam"
+        },
+        {
+          "id": "rattling",
+          "jp": "ガタガタ",
+          "ar": "طقطقة",
+          "context": "Rattling"
+        },
+        {
+          "id": "dragging",
+          "jp": "ズルズル",
+          "ar": "سحب",
+          "context": "Dragging"
+        },
+        {
+          "id": "flapping",
+          "jp": "パタパタ",
+          "ar": "خفقان",
+          "context": "Flapping"
+        }
+      ]
+    },
+    "idiom_localizations": {
+      "description": "Japanese idioms localized to Arabic",
+      "patterns": [
+        {
+          "id": "cat_hand",
+          "jp": "猫の手も借りたい",
+          "ar_literal": "أريد أن أستعير يد قطة",
+          "ar_localized": "أحتاج كل المساعدات الممكنة",
+          "context": "Desperate need for help"
+        },
+        {
+          "id": "sparrow_tears",
+          "jp": "雀の涙",
+          "ar_literal": "دمعة عصفور",
+          "ar_localized": "كمية قليلة جدًا",
+          "context": "Very small amount"
+        },
+        {
+          "id": "fox_bride",
+          "jp": "狐の嫁入り",
+          "ar_literal": "زفاف ثعلب",
+          "ar_localized": "شمس و مطر (weather phenomenon)",
+          "context": "Sun shower"
+        },
+        {
+          "id": "seven_falls",
+          "jp": "七転び八起き",
+          "ar_literal": "يسقط سبع مرات ويقوم ثمانية",
+          "ar_localized": "لا تستسلم أبدًا",
+          "context": "Perseverance"
+        }
+      ]
+    }
+  }
+}

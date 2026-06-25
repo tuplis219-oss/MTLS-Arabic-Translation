@@ -1,0 +1,283 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "language": "arabic",
+    "description": "Anti-AI-ism pattern library for Arabic translation",
+    "total_patterns": 35,
+    "echo_detection": {
+      "enabled": true,
+      "default_proximity_window": 100,
+      "proximity_thresholds": {
+        "critical": 50,
+        "major": 100,
+        "minor": 150
+      },
+      "rationale": "AI reuses 'safe' structures too close together"
+    }
+  },
+  "CRITICAL": {
+    "description": "Publication blockers - must be eliminated",
+    "patterns": [
+      {
+        "id": "formal_overuse",
+        "regex": "من الضروري أن|من المهم أن|من الواجب أن",
+        "display": "Overly formal phrasing",
+        "fix": "استخدم فعل مباشر: 'يجب' أو 'ينبغي'",
+        "source": "AI defaults to formal academic style"
+      },
+      {
+        "id": "redundant_start",
+        "regex": "في الواقع|بالفعل|حقًا",
+        "display": "Redundant sentence starters",
+        "fix": "احذف وابدأ مباشرة",
+        "source": "AI adds filler words for 'safety'"
+      },
+      {
+        "id": "passive_overuse",
+        "regex": "تم|يتم|قد تم",
+        "display": "Excessive passive voice",
+        "fix": "استخدم الفعل المبني للمعلوم",
+        "source": "AI uses passive to avoid commitment"
+      },
+      {
+        "id": "nominalization",
+        "regex": "قيام|ביצוע|إجراء|تحقيق",
+        "display": "Verb nominalization",
+        "fix": "استخدم الفعل مباشرة",
+        "source": "AI converts verbs to nouns for formality"
+      },
+      {
+        "id": "hedging",
+        "regex": "ربما|قد|من المحتمل أن",
+        "display": "Excessive hedging",
+        "fix": "استخدم فعل مباشر أو احذف",
+        "source": "AI hedges to avoid making claims"
+      },
+      {
+        "id": "wordy_connectors",
+        "regex": "من ناحية أخرى|بالإضافة إلى ذلك|علاوة على ذلك",
+        "display": "Wordy connectors",
+        "fix": "استخدم أدوات ربط أقصر: 'لكن'، 'أيضًا'، 'و'",
+        "source": "AI uses formal connectors"
+      }
+    ]
+  },
+  "MAJOR": {
+    "description": "Quality degraders - should be minimized",
+    "categories": {
+      "emotion_wrappers": {
+        "description": "AI wraps emotions in safe phrases",
+        "patterns": [
+          {
+            "id": "sense_of_emotion",
+            "regex": "إحساس بـ|شعور بـ",
+            "display": "Emotion wrapper",
+            "fix": "أظهر العاطفة مباشرة",
+            "source": "AI wraps emotions in safe phrases"
+          },
+          {
+            "id": "could_sense",
+            "regex": "يمكن أن يشعر|يستطيع أن يشعر",
+            "display": "Perception verb wrapper",
+            "fix": "استخدم فعل مباشر: 'شعر' أو 'رأى'",
+            "source": "AI uses perception verbs as wrappers"
+          }
+        ]
+      },
+      "filter_phrases": {
+        "description": "AI adds filter phrases to soften statements",
+        "patterns": [
+          {
+            "id": "seemed_to",
+            "regex": "بدا أن|ظهر أن",
+            "display": "Seemed to",
+            "fix": "استخدم فعل مباشر أو احذف",
+            "source": "AI softens statements with 'seemed'"
+          },
+          {
+            "id": "appeared_to",
+            "regex": "بدا أن|ظهر أن",
+            "display": "Appeared to",
+            "fix": "استخدم فعل مباشر أو احذف",
+            "source": "AI softens statements with 'appeared'"
+          },
+          {
+            "id": "found_myself",
+            "regex": "وجدت نفسي",
+            "display": "Found myself",
+            "fix": "احذف وابدأ بالفعل",
+            "source": "AI uses 'found myself' to distance from action"
+          }
+        ]
+      },
+      "process_verbs": {
+        "description": "AI uses process verbs instead of direct verbs",
+        "patterns": [
+          {
+            "id": "started_to",
+            "regex": "بدأ أن|بدأ ي",
+            "display": "Started to",
+            "fix": "استخدم الفعل مباشرة: 'مشى' بدل 'بدأ يمشي'",
+            "source": "AI adds 'started to' for safety"
+          },
+          {
+            "id": "began_to",
+            "regex": "بدأ أن|بدأ ي",
+            "display": "Began to",
+            "fix": "استخدم الفعل مباشرة",
+            "source": "AI adds 'began to' for safety"
+          },
+          {
+            "id": "managed_to",
+            "regex": "تمكن من|استطاع أن",
+            "display": "Managed to",
+            "fix": "استخدم الفعل مباشرة: 'نجح' بدل 'تمكن من النجاح'",
+            "source": "AI adds 'managed to' for safety"
+          }
+        ]
+      },
+      "perception_verbs": {
+        "description": "AI uses perception verbs unnecessarily",
+        "patterns": [
+          {
+            "id": "could_feel",
+            "regex": "يمكن أن يشعر|يستطيع أن يشعر",
+            "display": "Could feel",
+            "fix": "استخدم 'شعر' مباشرة",
+            "source": "AI adds 'could' to soften perception"
+          },
+          {
+            "id": "was_aware",
+            "regex": "كان مدركًا|كان يشعر",
+            "display": "Was aware",
+            "fix": "استخدم 'أدرك' أو 'شعر' مباشرة",
+            "source": "AI uses 'was aware' for distance"
+          }
+        ]
+      }
+    }
+  },
+  "MINOR": {
+    "description": "Style polish - formal vocabulary and overused transitions",
+    "categories": {
+      "formal_vocabulary": {
+        "description": "Overly formal vocabulary in casual contexts",
+        "patterns": [
+          {
+            "id": "shall_we",
+            "regex": "هل نقوم|هل نجري",
+            "display": "Shall we",
+            "fix": "استخدم 'يلا' أو 'هيا'",
+            "source": "AI defaults to formal questions"
+          },
+          {
+            "id": "i_shall",
+            "regex": "سأقوم|سأجري",
+            "display": "I shall",
+            "fix": "استخدم 'سأفعل' أو 'رح أسوي'",
+            "source": "AI defaults to formal promises"
+          },
+          {
+            "id": "procure",
+            "regex": "أشتري|أحصل على",
+            "display": "Procure",
+            "fix": "استخدم 'آخذ' أو 'أشتري'",
+            "source": "AI uses formal verbs"
+          },
+          {
+            "id": "inquire",
+            "regex": "أستفسر|أسأل",
+            "display": "Inquire",
+            "fix": "استخدم 'أسأل'",
+            "source": "AI uses formal verbs"
+          },
+          {
+            "id": "commence",
+            "regex": "أبدأ|أقوم",
+            "display": "Commence",
+            "fix": "استخدم 'أبدأ'",
+            "source": "AI uses formal verbs"
+          }
+        ]
+      },
+      "hedge_words": {
+        "description": "Excessive hedging words",
+        "patterns": [
+          {
+            "id": "somewhat",
+            "regex": "نوعًا ما|إلى حد ما",
+            "display": "Somewhat",
+            "fix": "احذف أو استخدم 'شوي'",
+            "source": "AI hedges with 'somewhat'"
+          },
+          {
+            "id": "rather",
+            "regex": "أكثر من|أكثر",
+            "display": "Rather",
+            "fix": "احذف أو استخدم 'جدًا'",
+            "source": "AI hedges with 'rather'"
+          },
+          {
+            "id": "a_bit",
+            "regex": "شوي|قليل",
+            "display": "A bit",
+            "fix": "احذف أو استخدم 'شوي'",
+            "source": "AI hedges with 'a bit'"
+          }
+        ]
+      },
+      "reaction_verbs": {
+        "description": "Overused reaction verbs",
+        "patterns": [
+          {
+            "id": "let_out_sigh",
+            "regex": "تنهد|أطلق تنهيدة",
+            "display": "Let out a sigh",
+            "fix": "استخدم 'تنهد' فقط",
+            "source": "AI adds 'let out' unnecessarily"
+          },
+          {
+            "id": "nodded_head",
+            "regex": "أومأ برأسه|أومأ",
+            "display": "Nodded head",
+            "fix": "استخدم 'أومأ' فقط",
+            "source": "AI adds 'head' unnecessarily"
+          },
+          {
+            "id": "shrugged_shoulders",
+            "regex": "هز كتفيه|هز",
+            "display": "Shrugged shoulders",
+            "fix": "استخدم 'هز' فقط",
+            "source": "AI adds 'shoulders' unnecessarily"
+          }
+        ]
+      },
+      "gaze_verbs": {
+        "description": "Overused gaze verbs",
+        "patterns": [
+          {
+            "id": "glanced_at",
+            "regex": "نظر إلى|ألقى نظرة",
+            "display": "Glanced at",
+            "fix": "استخدم 'نظر' أو 'شاف'",
+            "source": "AI uses 'glanced at' for variety"
+          },
+          {
+            "id": "looked_at",
+            "regex": "نظر إلى|شاف",
+            "display": "Looked at",
+            "fix": "استخدم 'شاف' في الحديث العفوي",
+            "source": "AI uses 'looked at' as default"
+          },
+          {
+            "id": "turned_to",
+            "regex": "استدار إلى|التفت إلى",
+            "display": "Turned to",
+            "fix": "استخدم 'التفت' أو 'استدار'",
+            "source": "AI uses 'turned to' for action"
+          }
+        ]
+      }
+    }
+  }
+}
